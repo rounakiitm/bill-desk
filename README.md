@@ -1,40 +1,57 @@
 # Bill Desk
 
-Bill Desk is an invoice review MVP for small operations teams. It supports bulk
-image uploads, Gemini Vision extraction, review statuses, invoice filters, and
-CSV export.
+Local dashboard for bill image upload, Gemini vision extraction, and searchable Supabase storage.
 
-## Run locally
+## Features
 
-```powershell
+- Demo login (`ADMIN_USER` / `ADMIN_PASS`)
+- Single + bulk image upload (JPG / PNG / WebP, up to 20)
+- Automatic Gemini extraction → Supabase `bills` table + `bills` storage bucket
+- Dashboard table with search and filters (status, category, date range, amount)
+- Bill detail modal (line items + signed image preview) and delete
+
+## Setup
+
+### 1. Supabase schema
+
+In the Supabase SQL Editor, run [`supabase/schema.sql`](supabase/schema.sql).  
+This creates the `bills` table and a private `bills` storage bucket.
+
+### 2. Env
+
+```bash
+cp .env.example .env.local
+```
+
+Fill in:
+
+| Variable | Notes |
+|----------|--------|
+| `SUPABASE_URL` | Project URL |
+| `SUPABASE_SERVICE_ROLE_KEY` | Service role (server only) |
+| `GEMINI_API_KEY` | Google AI Studio / Gemini key |
+| `GEMINI_VISION_MODEL` | Default `gemini-2.0-flash` |
+| `ADMIN_USER` / `ADMIN_PASS` | Demo login |
+| `SESSION_SECRET` | Long random string for cookie HMAC |
+
+### 3. Install & run
+
+```bash
 npm install
-Copy-Item .env.example .env.local
-```
-
-Add a Gemini API key to `.env.local`:
-
-```env
-GEMINI_API_KEY=your_key
-```
-
-Then start the app:
-
-```powershell
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000).
+Open [http://localhost:3000](http://localhost:3000) and sign in.
 
-## Current MVP scope
+## Flow
 
-- Upload multiple JPG, PNG, or WebP bill images (up to 4 MB each).
-- Extract invoice details and line items through the server-side Gemini API
-  route. Uploaded images are sent to Google Gemini for processing.
-- Review extracted invoices, filter by status/category/date/amount, update
-  status, and export the current view as CSV.
-- Demo invoices and new records are saved in browser local storage.
+1. Log in with demo credentials  
+2. **Upload** → drop one or many bill images  
+3. Each file is stored, extracted, and saved as `done` (or `failed`)  
+4. **Bills** dashboard → search / filter / open detail / delete  
 
-The Gemini API key is only read by the server and is not exposed to the browser.
-Without `GEMINI_API_KEY`, invoice uploads return an explicit setup error. Shared
-database persistence, authentication, and production deployment are not yet
-configured; browser data is local to one browser profile.
+## Notes
+
+- Auth is a single shared demo user (not multi-tenant).  
+- Upload processing is sequential in the API request (wait for extraction to finish).  
+- Max 20 images per bulk upload.
