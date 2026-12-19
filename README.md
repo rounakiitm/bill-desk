@@ -1,6 +1,10 @@
 # Bill Desk
 
-Local dashboard for bill image upload, Gemini vision extraction, and searchable Supabase storage.
+Dashboard for bill image upload, Gemini vision extraction, and searchable Supabase storage.
+
+**Live demo:** https://bill-desk-seven.vercel.app (login required; ask the author for demo credentials).
+
+Deployed on Vercel with Supabase (Postgres + private Storage). The API routes reject requests without a login session.
 
 ## Features
 
