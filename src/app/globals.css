@@ -30,3 +30,8 @@ h2,
 .font-display {
   font-family: var(--font-display), Georgia, serif;
 }
+
+:root {
+  --font-display: "Fraunces Variable";
+  --font-sans: "Source Sans 3 Variable";
+}

@@ -9,9 +9,11 @@
     "lint": "next lint"
   },
   "dependencies": {
+    "@fontsource-variable/fraunces": "^5.3.2",
+    "@fontsource-variable/source-sans-3": "^5.3.2",
     "@google/genai": "^2.27.0",
     "@supabase/supabase-js": "^2.117.2",
-    "next": "15.1.0",
+    "next": "^15.5.31",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
     "uuid": "^14.0.2"
@@ -23,7 +25,7 @@
     "@types/react-dom": "^19",
     "@types/uuid": "^10.0.0",
     "eslint": "^9",
-    "eslint-config-next": "15.1.0",
+    "eslint-config-next": "^15.5.31",
     "postcss": "^8",
     "tailwindcss": "^3.4.1",
     "typescript": "^5"
